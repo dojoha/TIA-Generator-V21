@@ -46,13 +46,45 @@ in dem Sie nachlesen können, was angelegt wurde.
 
 Wer es lieber Schritt für Schritt mag, kann Projekt, Hardware, Variablen und Software auch einzeln generieren.
 
+### Vorschau und Probelauf (optional)
+
+**Vorschau:** Der Knopf **Vorschau** zeigt, *was* die Generierung anlegen würde – Projektziel, Stationen, Subnetze, Module,
+Variablen und Bausteine –, ohne TIA Portal zu starten und ohne etwas zu verändern. Probleme wie eine fehlende
+Typical-Vorlage, eine fehlende Standardbaustein-Datei oder ein bereits vorhandenes Projekt werden vorab gemeldet.
+Die Vorschau lässt sich als **PDF** oder **Excel** exportieren. Mit dem Häkchen **Vorschau vor dem Generieren anzeigen**
+erscheint sie vor jeder Generierung und Sie entscheiden, ob es weitergeht (die Einstellung wird gemerkt).
+
+**Probelauf:** Der Knopf **Probelauf** führt die komplette Generierung in einem *temporären* Projekt aus und findet so auch
+Fehler, die erst TIA Portal selbst meldet. Das Projekt wird nicht gespeichert und danach samt temporärem Ordner verworfen;
+Ihr Zielprojekt und Ihre Importdateien bleiben unberührt. Der Probelauf startet eine eigene TIA-Portal-Instanz, die danach ohne
+Projekt geöffnet bleibt und von Ihnen geschlossen werden kann. Nach einem fehlerfreien Probelauf können Sie direkt die echte
+Generierung starten.
+
+### Excel-Konfiguration: Vorlage und Projekt-Export
+
+**Vorlage erzeugen:** Der Knopf **Vorlage erzeugen** speichert eine leere, vorformatierte Konfigurationsdatei (`.xlsx`)
+mit allen Arbeitsblättern (Projekt, Stationen, Subnetze, Netzwerkschnittstellen, IO-Controller, Module, PLC-Variablen,
+Standardbausteine, Software, Typical-Beispiel). Sie enthält Dropdown-Listen, Hilfetexte an den Spaltenköpfen und bewusst
+keine Beispieldaten. Eine vorhandene Datei wird nur nach Bestätigung und sicher (über eine temporäre Datei) ersetzt.
+
+**Projekt exportieren (TIA Portal → Excel):** Liest ein in TIA Portal V21 geöffnetes Projekt **nur lesend** und schreibt es
+als neue Excel-Konfiguration: Projekt, Stationen, Module, PLC-Variablen, Subnetze, Netzwerkschnittstellen,
+IO-Controller-Zuordnungen und HMI-Geräte. Nicht oder nur eingeschränkt Übernommenes (z. B. GSD-Geräte) steht im
+Zusatzblatt *Export-Hinweise*. Die exportierte Datei wird automatisch geprüft.
+
+**Zweisprachige Konfiguration:** Die Blätter der Excel-Datei dürfen deutsch oder englisch benannt sein
+(z. B. *Hardware - Stationen* / *Hardware - Stations*). Gelesen wird über Spaltenbuchstaben, die Überschriften sind frei.
+Vorlage und Export entstehen in der Sprache der Anwendung.
+
 ### Die Hilfswerkzeuge
 
 **Typical-Editor – Vorlagen selbst erstellen**
 Aus einem bestehenden Baustein machen Sie eine wiederverwendbare Vorlage: Sie legen fest, welche Teile
 (z. B. Variablen- und Bausteinnamen) später ausgetauscht werden sollen. Das Programm schlägt solche Platzhalter
 selbst vor. Danach schreiben Sie die passende Tabelle für die Excel-Konfiguration mit einem Klick. Eine grafische
-Netzwerkansicht hilft beim Kontrollieren.
+Netzwerkansicht hilft beim Kontrollieren. Die Tabellenansicht bietet **Suchen, Filtern und Ersetzen** von Platzhaltern
+(Filter nach Eingängen, Ausgängen, Instanz-DBs und „Nur Probleme“) und markiert fehlerhafte Platzhalter
+(fehlende Klammern, leere oder doppelt vergebene Namen) rot mit erklärendem Tooltip.
 
 **Bausteinexporter – Bausteine aus einem Projekt holen**
 Verbindet sich mit einem geöffneten TIA-Projekt, zeigt dessen Bausteine als Baum und exportiert die ausgewählten
@@ -61,7 +93,8 @@ in ein Verzeichnis. So bauen Sie Ihre Vorlagen und Ihre Standardbaustein-Bibliot
 ### Sicherheit für Ihre Daten
 
 - Bevor ein vorhandenes Projekt ersetzt oder Stationen gelöscht werden, **fragt das Programm nach**.
-- Ein bestehendes Projekt wird vor dem Ersetzen **gesichert**.
+  Eine automatische Sicherung des ersetzten Projekts gibt es derzeit nicht – sichern Sie wichtige Projekte vorher selbst.
+- Vorschau, Vorlagen-Erzeugung und Projekt-Export verändern keine bestehenden Projekte; Excel-Dateien werden sicher geschrieben.
 - Es werden keine Programme auf reale Steuerungen geladen; der Generator arbeitet ausschließlich **offline im Projekt**.
 - Das Programm läuft auf Deutsch und Englisch.
 
@@ -79,6 +112,9 @@ Beim ersten Start legt das Programm unter `%AppData%\TIA Generator V21` automati
 - `Typicals` – Ihre Vorlagen
 - `Standardbausteine` – Ihre Bibliothek bewährter Bausteine
 - `Import` – die erzeugten Bausteindateien vor dem Import in TIA Portal
+
+Benutzereinstellungen (z. B. „Vorschau vor dem Generieren anzeigen“) liegen in `%AppData%\TIA Generator V21\settings.ini`.
+Temporäre Probelauf-Projekte liegen unter `%TEMP%\TIA Generator V21\Probelauf` und werden beim Programmstart aufgeräumt.
 
 ---
 
@@ -128,12 +164,42 @@ listing everything that was created.
 
 If you prefer to go step by step, you can also generate project, hardware, tags and software individually.
 
+### Preview and trial run (optional)
+
+**Preview:** The **Preview** button shows *what* the generation would create – project target, stations, subnets, modules,
+tags and blocks – without starting TIA Portal and without changing anything. Problems such as a missing typical template,
+a missing standard block file or an already existing project are reported in advance. The preview can be exported as **PDF**
+or **Excel**. With the **Show preview before generating** checkbox it appears before every generation and you decide
+whether to continue (the setting is remembered).
+
+**Trial run:** The **Trial run** button performs the complete generation in a *temporary* project and thereby also finds
+errors that only TIA Portal itself reports. The project is not saved and is discarded afterwards together with its temporary
+folder; your target project and import files stay untouched. The trial run starts its own TIA Portal instance, which stays
+open without a project afterwards and can be closed by you. After an error-free trial run you can start the real generation directly.
+
+### Excel configuration: template and project export
+
+**Create template:** The **Create template** button saves an empty, pre-formatted configuration file (`.xlsx`) with all
+worksheets (project, stations, subnets, network interfaces, IO controllers, modules, PLC tags, standard blocks, software,
+typical example). It contains dropdown lists, help texts on the column headers and deliberately no sample data. An existing
+file is replaced only after confirmation and safely (via a temporary file).
+
+**Export project (TIA Portal → Excel):** Reads a project open in TIA Portal V21 **read-only** and writes it as a new Excel
+configuration: project, stations, modules, PLC tags, subnets, network interfaces, IO controller assignments and HMI devices.
+Anything not or only partly exported (e.g. GSD devices) is listed on the additional sheet *Export notes*. The exported file
+is validated automatically.
+
+**Bilingual configuration:** Worksheets may be named in German or English (e.g. *Hardware - Stationen* / *Hardware - Stations*).
+Data is read by column letter, so headings are free. Template and export are created in the application's language.
+
 ### The helper tools
 
 **Typical editor – create your own templates**
 Turn an existing block into a reusable template: you decide which parts (e.g. tag and block names) should be
 replaced later. The program suggests such placeholders itself. Then, with one click, you write the matching sheet
-for your Excel configuration. A graphical network view helps you check the result.
+for your Excel configuration. A graphical network view helps you check the result. The table view offers **search,
+filter and replace** for placeholders (filter by inputs, outputs, instance DBs and "problems only") and marks faulty
+placeholders (missing braces, empty or duplicate names) in red with an explanatory tooltip.
 
 **Block exporter – get blocks out of a project**
 Connects to an open TIA project, shows its blocks as a tree and exports the selected ones to a folder.
@@ -142,7 +208,8 @@ This is how you build your templates and your standard block library.
 ### Safety for your data
 
 - Before an existing project is replaced or stations are deleted, **the program asks for confirmation**.
-- An existing project is **backed up** before it is replaced.
+  There is currently no automatic backup of the replaced project – back up important projects yourself beforehand.
+- Preview, template creation and project export do not modify existing projects; Excel files are written safely.
 - Nothing is downloaded to real controllers; the generator works **offline in the project** only.
 - The program is available in German and English.
 
@@ -160,3 +227,6 @@ On first start the program automatically creates three folders under `%AppData%\
 - `Typicals` – your templates
 - `Standardbausteine` – your library of proven blocks
 - `Import` – the generated block files before they are imported into TIA Portal
+
+User settings (e.g. "Show preview before generating") are stored in `%AppData%\TIA Generator V21\settings.ini`.
+Temporary trial-run projects live under `%TEMP%\TIA Generator V21\Probelauf` and are cleaned up at program start.
